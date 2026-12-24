@@ -1,0 +1,25 @@
+{
+  "commands": [
+    "python3"
+  ],
+  "description": "Atividade da agents-us e do Pi local nas tarefas do chat e na barra lateral do Zeron.",
+  "entry": "init.luau",
+  "id": "agents-box",
+  "name": "Agents Box",
+  "permissions": [
+    "ui.add",
+    "service",
+    "commands",
+    "ui.replace"
+  ],
+  "service": "service.luau",
+  "ui": {
+    "replace": [
+      "@app/screens/chat/lanes",
+      "@app/screens/chat/asks",
+      "@app/screens/chat/session",
+      "@app/screens/chat/lane_tab"
+    ]
+  },
+  "version": "0.5.1"
+}

@@ -1,0 +1,29 @@
+{
+  "description": "Botão discreto no topo do painel lateral para escolher quais seções e plugins aparecem na visualização.",
+  "entry": "init.luau",
+  "icon": "icon.svg",
+  "id": "panel-widgets",
+  "name": "Panel Widgets",
+  "permissions": [
+    "ui.replace"
+  ],
+  "signature": {
+    "files": {
+      "README.md": "bfdd02cbe59b5514ed1eba93130e21fec175484175d3de2bc18d9a9831bab24b",
+      "home.luau": "d2a1d48620a4953108bbdae27c247f47dedfb93ec7d77f24cef55a9b693f5488",
+      "icon.svg": "a5ae4e6579fb20bf08ec170c66a8d04900fb85d89ace53a5dae8017822f0ecfb",
+      "init.luau": "3bd6c076d2962718124e4a097c69edfd257e210788e4a053cc525c61c47c1417",
+      "locales/en.json": "c2234799bf3b0d113d87c3e54b91caaaf4a3758e9afe7b0895751e681c9074f3",
+      "zeron.luau": "66b8049da842b0dcd38bedd461c74ae3aa0863249032a1246a4086fea44d6185"
+    },
+    "key": "xLuYE6ufxtHkYcfDIpoHPVG6YgEM4Grq8rwrrpGhINE",
+    "sig": "KJrtE0tYSxu1y-0T28-UoztpnyxTHWfC-Au4f57dNdqG6KS3iLVj89YN31q_qnJXjiHQAu70pBBGuKnBltHNAQ"
+  },
+  "ui": {
+    "change": [],
+    "replace": [
+      "@app/screens/panel/home"
+    ]
+  },
+  "version": "0.2.0"
+}

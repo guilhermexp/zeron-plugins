@@ -1,0 +1,36 @@
+{
+  "commands": [
+    "python3",
+    "git"
+  ],
+  "description": "Mostra os projetos trabalhados no painel e no cartão da sessão ao passar o mouse na barra lateral. Clique em um projeto no painel para abrir um chat lateral.",
+  "entry": "init.luau",
+  "id": "projects-worked",
+  "name": "Projects Worked",
+  "permissions": [
+    "ui.add",
+    "sessions.read",
+    "files.read",
+    "service",
+    "commands",
+    "navigate"
+  ],
+  "service": "service.luau",
+  "signature": {
+    "files": {
+      "README.md": "13d971214147d387b88b4003a95ab44f20eca6128ea4bcb0acc3979ed98e932e",
+      "graft/INDEX.md": "e1a850b8ad3a9d6bc50ce1ce73bfd2d6628bfe5b0a0a326eb65ee2219f2d04a4",
+      "graft/projects.md": "f5d96ee4f9a93c8ff032e54dbe62e713f1ed74c566fe2043b42449a166022408",
+      "graft/test_projects.md": "a3ce86fc5a028c78edb0d68cb33cc60555432d1b50cdfebb8a2e8ab914b8b1fa",
+      "init.luau": "5833896874dd1a1bd0901a5c0618839f80a4eba52757f6dfd8b957215bd5d0a5",
+      "locales/en.json": "2649c5d25408dca22b297ce6b87dda66454ad04c82e71d88b0652a47df2e8092",
+      "projects.py": "ae7fd391a97d28ab436ff856c23239679bfe75a8e4d1d8b001ddddd3550c93b6",
+      "service.luau": "fbc05a574995dec54ae8910da9fee46f5b08bc812effbec84419c1d56d51cb40",
+      "test_projects.py": "05c69fdd1342e04d02309c3ae3d7e032250278cf7d1a7ec45444c0fa429ec1ec",
+      "zeron.luau": "178b79b55566c9643b26181539b8e1348482179a169da98ba384cd66f3f8a483"
+    },
+    "key": "xLuYE6ufxtHkYcfDIpoHPVG6YgEM4Grq8rwrrpGhINE",
+    "sig": "_IEQnitVaaJ-sjFQ8NCL_YpN9XWqEmRfxEtFqnu71xL6sqK_PxYdWmlIYM7YSC5-YIDALHNWX16Yd1nOCLvuBg"
+  },
+  "version": "0.2.1"
+}

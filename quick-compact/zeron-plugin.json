@@ -1,0 +1,31 @@
+{
+  "description": "Adds a Compactar button inside the composer context window hover card to run /compact in the current chat.",
+  "entry": "init.luau",
+  "icon": "icon.svg",
+  "id": "quick-compact",
+  "name": "Quick Compact",
+  "permissions": [
+    "ui.change",
+    "sessions.read",
+    "messages.send"
+  ],
+  "signature": {
+    "files": {
+      "README.md": "e1c2bb6dd66af0b9547b85bcf051533edf47c283f2428f3a951945bfc4c37b76",
+      "icon.svg": "c63f945ccf292a4c52d022f50ec86050c18747a19e3551a982f2e0336681ef0b",
+      "init.luau": "49e6a8f599d1604c9ab95a73dd1615cc223da35255c1b8d926748e85b57246ee",
+      "locales/en.json": "a8e52e76e772efa75e594dc04be355132cd6de7281b61759517932a73374ac0d",
+      "zeron.luau": "66b8049da842b0dcd38bedd461c74ae3aa0863249032a1246a4086fea44d6185"
+    },
+    "key": "xLuYE6ufxtHkYcfDIpoHPVG6YgEM4Grq8rwrrpGhINE",
+    "sig": "JQGyVLuzjiFNee2m6o_F_PGxKT4u2msLePdGlgYoqG81P04tdLZa2lmH_CgnmdBMrU0rB8WkwGDkid3YTaSiDw"
+  },
+  "tools": [],
+  "ui": {
+    "change": [
+      "#composer-context"
+    ],
+    "replace": []
+  },
+  "version": "0.1.0"
+}

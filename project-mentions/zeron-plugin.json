@@ -1,0 +1,69 @@
+{
+  "description": "Adds a Projects tab to the @ mention menu in the composer and sends the project path to the agent.",
+  "entry": "init.luau",
+  "icon": "icon.svg",
+  "id": "project-mentions",
+  "name": "Project Mentions",
+  "permissions": [
+    "ui.replace"
+  ],
+  "settings": [
+    {
+      "default": "path_with_device",
+      "description": "What gets sent to the agent when a project chip is encoded.",
+      "id": "format",
+      "kind": "choice",
+      "label": "Inserted path format",
+      "options": [
+        {
+          "label": "Path (with device if remote)",
+          "value": "path_with_device"
+        },
+        {
+          "label": "Absolute path only",
+          "value": "path_only"
+        },
+        {
+          "label": "Name and path",
+          "value": "name_and_path"
+        }
+      ],
+      "section": "Formatting",
+      "style": "select"
+    },
+    {
+      "default": true,
+      "id": "hide_temp",
+      "kind": "switch",
+      "label": "Hide temporary folders (/tmp, worktrees)",
+      "section": "List"
+    },
+    {
+      "default": true,
+      "id": "include_remote",
+      "kind": "switch",
+      "label": "Include remote devices",
+      "section": "List"
+    }
+  ],
+  "signature": {
+    "files": {
+      "README.md": "ba877ebbb69495a0e3a6afb9b482945c650fc026d6451db57ad1aee0ce0d7ed1",
+      "completions.luau": "471ab87df65fa1b2bdd13dbaf4d4f4ec40ec5394a2d95d799d46637b438d0a81",
+      "icon.svg": "706d205ae276451fdf9a714966eb114a1f73c1c19afb8f4b3169b6421c9a114c",
+      "init.luau": "6cb4cd3c39ccb601798959e64cd7411ce796e0e37e945e5d0ac3f92702520a9f",
+      "locales/en.json": "b5327758ce41c5e1fa5b16f27e417cb1a355f9775829cf37d8b7c83c02477718",
+      "zeron.luau": "66b8049da842b0dcd38bedd461c74ae3aa0863249032a1246a4086fea44d6185"
+    },
+    "key": "xLuYE6ufxtHkYcfDIpoHPVG6YgEM4Grq8rwrrpGhINE",
+    "sig": "VBtB44JbeK-TmWkY4uzrbB0w0aqHXG85h5oOVLk8Udu-a5DsSUIusLGOr2jHNenh6x7kI-ri3lIg2FFXB84TBA"
+  },
+  "tools": [],
+  "ui": {
+    "change": [],
+    "replace": [
+      "@app/screens/chat/completions"
+    ]
+  },
+  "version": "0.2.0"
+}

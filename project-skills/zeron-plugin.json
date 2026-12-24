@@ -1,0 +1,33 @@
+{
+  "commands": [
+    "python3"
+  ],
+  "description": "Adiciona Skills na lista Open do painel com a contagem do repositório e abre uma aba com todas as skills e quantas vezes cada uma foi usada nas sessões.",
+  "entry": "init.luau",
+  "icon": "icon.svg",
+  "id": "project-skills",
+  "name": "Project Skills",
+  "permissions": [
+    "ui.add",
+    "panel.tabs",
+    "sessions.read",
+    "files.read",
+    "service",
+    "commands"
+  ],
+  "service": "service.luau",
+  "signature": {
+    "files": {
+      "README.md": "d365e3de2f7cc78370d85fc09fbbd1375949c88e74aa07fcc1fe68f0583cdf83",
+      "icon.svg": "7456ad1beedb8e1ad165e78348f594d18a1dd957b09067f5e2f257226951d9b4",
+      "init.luau": "bc408d05be1d473aed74ab174696802fa498d1097ff45490f49ede7a875a8e0d",
+      "locales/en.json": "d0cd3e300f71a9eca4a071015fba2b2d21c5b7b3b394634fc52edb95c92c8897",
+      "service.luau": "47162a67130db33b5546e5fefd557544ea7e0e7620a13f110ad618d1197d1829",
+      "skills.py": "42d9fc57402cd75b2078f608fe9454f02fd0e8648d20a847fac08620396184b2",
+      "zeron.luau": "66b8049da842b0dcd38bedd461c74ae3aa0863249032a1246a4086fea44d6185"
+    },
+    "key": "xLuYE6ufxtHkYcfDIpoHPVG6YgEM4Grq8rwrrpGhINE",
+    "sig": "gEqNPqSNmssQKwPm-10eN07HQhjyvNRj2mOq2X_HyeczH7MADG68QpwN739hIoVg0dQjNs2XpRQvXmnnFcz3AQ"
+  },
+  "version": "0.3.0"
+}

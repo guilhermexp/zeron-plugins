@@ -1,0 +1,20 @@
+{
+  "usage.title": "Usage",
+  "usage.refresh": "Refresh usage",
+  "usage.refresh_paced": "Usage was refreshed recently. Try again in a few minutes.",
+  "usage.refresh_failed": "Could not refresh usage: {reason}",
+  "usage.sign_in_required": "Sign-in required",
+  "usage.no_usage": "No usage yet",
+  "usage.left": "{label}  {percent}% left",
+  "usage.resets_soon": "Resets soon",
+  "usage.resets_in": "Resets in {time}",
+  "usage.reset_badge": "Reset {time}",
+  "usage.in_deficit": "{percent}% in deficit",
+  "usage.in_reserve": "{percent}% in reserve",
+  "usage.lasts_until_reset": "Lasts until reset",
+  "usage.limit_reached": "Limit reached",
+  "usage.runs_out_in": "Runs out in {time}",
+  "usage.updated_just_now": "Updated just now",
+  "usage.updated_ago": "Updated {time} ago",
+  "usage.reconnect_hint": "Open Settings → Providers to reconnect."
+}

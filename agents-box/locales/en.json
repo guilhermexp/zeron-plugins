@@ -1,0 +1,9 @@
+{
+  "box": {
+    "title": "Box",
+    "open": "Open box session {title}",
+    "running": "{n, plural, one {# box session running} other {# box sessions running}}",
+    "open_failed": "Couldn't open the box session: {reason}",
+    "needs_herdr": "The Box tab opens through Herdr Workers' panel: turn Herdr Workers on to attach to this session."
+  }
+}

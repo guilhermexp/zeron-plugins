@@ -1,0 +1,9 @@
+{
+  "projects": {
+    "title": "Projects worked",
+    "open": "New side chat in {label}",
+    "tooltip": "{where} · click for a side chat here",
+    "placeholder": "Message for a side chat in {label}… (Enter sends, Esc closes)",
+    "failed": "Couldn't start the side chat: {reason}"
+  }
+}

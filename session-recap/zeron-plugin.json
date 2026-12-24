@@ -1,0 +1,108 @@
+{
+  "commands": [
+    "python3"
+  ],
+  "description": "Generates concise idle recaps of Zeron sessions in the right panel using each session's active provider (with optional fallback).",
+  "entry": "init.luau",
+  "id": "session-recap",
+  "name": "Session Recap",
+  "permissions": [
+    "ui.add",
+    "sessions.read",
+    "draft",
+    "service",
+    "commands"
+  ],
+  "service": "service.luau",
+  "settings": [
+    {
+      "default": true,
+      "description": "Automatically generate a short 1-2 sentence recap when a session sits idle.",
+      "id": "enabled",
+      "kind": "switch",
+      "label": "Idle session recap",
+      "section": "Recap"
+    },
+    {
+      "default": 240,
+      "description": "Wait this long after the last message before generating an automatic recap (clamped to 60-600 seconds).",
+      "id": "idle_delay_secs",
+      "kind": "number",
+      "label": "Idle delay",
+      "max": 600,
+      "min": 60,
+      "section": "Recap",
+      "unit": "seconds"
+    },
+    {
+      "default": "auto",
+      "description": "Which provider generates recaps. Auto uses the open session's own active provider.",
+      "id": "provider_mode",
+      "kind": "choice",
+      "label": "Recap provider",
+      "options": [
+        {
+          "description": "Use the current session's active provider.",
+          "label": "Session's provider (auto)",
+          "value": "auto"
+        },
+        {
+          "label": "Antigravity (Gemini 3.8 Flash)",
+          "value": "antigravity"
+        },
+        {
+          "label": "Claude Code (Haiku)",
+          "value": "claude-code"
+        },
+        {
+          "label": "Codex (GPT-6 Luna)",
+          "value": "codex"
+        },
+        {
+          "label": "Grok (4.7 Build Fast)",
+          "value": "grok"
+        },
+        {
+          "label": "Qwen (Token Plan 3.6 Flash)",
+          "value": "qwen"
+        },
+        {
+          "label": "OpenCode Go",
+          "value": "opencode"
+        },
+        {
+          "label": "Pi",
+          "value": "pi"
+        },
+        {
+          "label": "Cursor Agent",
+          "value": "cursor"
+        }
+      ],
+      "section": "Provider",
+      "style": "select"
+    },
+    {
+      "default": true,
+      "description": "If the selected provider is disabled, hits quota, or fails, automatically fall back to another fast local provider.",
+      "id": "allow_fallback",
+      "kind": "switch",
+      "label": "Fallback on failure",
+      "section": "Provider"
+    }
+  ],
+  "signature": {
+    "files": {
+      "README.md": "08ea70055305b5852c1d0ff1d20794b1b30088b53ea7bc46c6a81672e48d4671",
+      "init.luau": "c6fcd406c61ba656131ce91c60afb150da5ef053a40bb5f4d32fe391136da899",
+      "locales/en.json": "efb53130128641ec9acbeb7455c401a8acee6785df84c138a656acdb3ab8927d",
+      "policy.luau": "4300d12985872c3074f0d27494a5d575b2952898291a2051a72189530cc8020a",
+      "recap.py": "2e7df4c01fa8158b6ca3fc92de49a66febcf97f16fc36163ab3355e21b41e36a",
+      "service.luau": "f03300541d2595d7cedc192f56e917c19823476d62c06703d23440d9ffefb3a9",
+      "zeron.luau": "178b79b55566c9643b26181539b8e1348482179a169da98ba384cd66f3f8a483"
+    },
+    "key": "xLuYE6ufxtHkYcfDIpoHPVG6YgEM4Grq8rwrrpGhINE",
+    "sig": "EdwPTxiQadtUIWJxBWICZIhcMsSp4qziJntjOmnHXtHhCOh61IgQ3OE0L7fz9Vh4bP5Rq9_DgG-Qg0VsZZafCQ"
+  },
+  "version": "0.1.0"
+}
