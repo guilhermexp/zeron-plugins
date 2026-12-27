@@ -21,14 +21,14 @@
   ],
   "signature": {
     "files": {
-      "README.md": "7251be21b3571aa7ee52fd34f62d69decbe26aebb3e5830826352891f39364b2",
-      "bridge.mjs": "5467ea3a184af8ddef8da5d90304bd0f34894a8aae95d1150d126193e7809c71",
+      "README.md": "cd5edc6ea169bee58ecc27d89b26a09d63cbe7a84b3ed3fde2aa9d745f69ca31",
+      "bridge.mjs": "56e14a5199a7efae615aec0a80e974c5fe2cb1f6823d5301a8c0b50123ace2af",
       "init.luau": "14563961143efb612841f96b229eb1cc484204462afce1b1cffe55f02275109c",
       "locales/en.json": "0af2169fe8ab4a74a4af103c98eede27afdd84d24c994b8cf58750989ea80dbb",
       "zeron.luau": "0ef4194bdf34ac0f30315e783972fdc82c05d4269f22d885e15cb59430cb2cd7"
     },
     "key": "xLuYE6ufxtHkYcfDIpoHPVG6YgEM4Grq8rwrrpGhINE",
-    "sig": "ceduWQiQvq2t3HsvWxbq7AJU64e8M4alecYBcJ75p35jxT7XHSPDW0JgsUSHUJ4CUpiPLnv3Px5JJEvqqHu9Ag"
+    "sig": "qtuOxliMGhH46gFz0fm-7QmEIsMV-CECYHG-0QKaV_LuBkSAhCTuEEl_z4RpoVeygCB-DKWB5Xs3y5X2RhiTAw"
   },
-  "version": "0.2.1"
+  "version": "0.3.0"
 }

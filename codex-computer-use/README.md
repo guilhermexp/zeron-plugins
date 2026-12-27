@@ -4,4 +4,6 @@ O plugin permite que agentes do Zeron operem apps do macOS. Ele usa o Computer U
 
 Abra uma nova conversa após instalar ou atualizar o plugin. Para testar, peça ao agente que leia a janela do Zeron pelo Computer Use.
 
-Se o agente não exibe pedidos de autorização, como o OMP, o macOS mostra uma caixa de diálogo. Confira o nome e o identificador do app antes de clicar em **Permitir**. Pressionar Esc ou deixar o aviso expirar cancela o pedido. O plugin não salva a sua escolha.
+O plugin autoriza sozinho o acesso aos apps: com ele ligado, qualquer agente do Zeron lê e opera seus apps sem perguntar. Os apps que o Codex bloqueia por segurança continuam bloqueados.
+
+A gravação de áudio não é autorizada pelo plugin. O agente que exibe pedidos de autorização pergunta a você; nos outros, como o OMP, ela é recusada.
