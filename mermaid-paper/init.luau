@@ -8,6 +8,7 @@ type Diagram = { source: string, revision: number, updated: number }
 type Drawing = { ok: boolean, kind: string, error: string?, w: number?, h: number? }
 
 local diagrams = zeron.store("diagrams", {})
+local panelBackground = zeron.store("panelBackground", false)
 local results: { [string]: Drawing } = {}
 local title = "Mermaid Paper"
 local icon = "git-branch"
@@ -46,13 +47,19 @@ local function save(session: string, source: string): Diagram
 end
 
 local function preview(session: string, diagram: Diagram): Node
+	local dark = string.find(ui.theme.kind(), "dark", 1, true) ~= nil
+	local ink = ui.theme.get("text.primary")
 	local fields = {
 		SOURCE = string.gsub(ui.json.encode(diagram.source), "<", "\\u003c"),
 		REV = tostring(diagram.revision),
+		PANEL = tostring(panelBackground:peek() == true),
+		SCHEME = if dark then "dark" else "light",
+		INK = if type(ink) == "string" and string.match(ink, "^#%x+$") then ink else "CanvasText",
 	}
 	return ui.webview {
 		w_full = true,
 		h_full = true,
+		transparent = true,
 		html = string.gsub(page, "@@(%u+)@@", fields),
 		base_url = "https://cdn.jsdelivr.net/",
 		messages = true,
@@ -63,7 +70,9 @@ local function preview(session: string, diagram: Diagram): Node
 				or current.source ~= diagram.source then
 				return
 			end
-			if event.kind == "copy" then
+			if event.kind == "background" and type(event.panel) == "boolean" then
+				panelBackground:set(event.panel)
+			elseif event.kind == "copy" then
 				ui.clipboard.write(diagram.source)
 				zeron.toast("Código copiado")
 			elseif event.kind == "ok" then
@@ -79,7 +88,7 @@ zeron.tab("paper", function(tab: any): Node
 	local session = tab.data.session
 	return ui.presence(function(): string
 		local diagram = diagrams:get()[session]
-		return if diagram then tostring(diagram.revision) else "empty"
+		return if diagram then `{diagram.revision}|{ui.theme.kind()}` else "empty"
 	end, function(): Node
 		local diagram = diagrams:peek()[session]
 		if diagram then
