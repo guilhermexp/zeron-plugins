@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
+import { once } from "node:events";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { createInterface } from "node:readline";
@@ -63,6 +64,15 @@ test("does not accept audio recording, which names no app", options, async t => 
     const native = connect(t, { roots, elicitation: { form: {} } }, audio);
     await native.read();
     assert.deepEqual(await native.read(), audio);
+});
+
+test("exits cleanly when a prompt arrives after the client disconnects", options, async () => {
+    // The server reads its input only after prompting, so the bridge still has the large request to flush.
+    const server = `setTimeout(() => { console.log(process.argv[1]); setTimeout(() => process.stdin.resume(), 100); }, 200);`;
+    const prompt = JSON.stringify(approval({ app: "com.apple.calculator" }));
+    const child = spawn(resolve(plugin, mcp.command), ["-e", server, prompt], { env: mcp.env });
+    child.stdin.end(JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: "x".repeat(1 << 20) }) + "\n");
+    assert.deepEqual(await once(child, "exit"), [0, null]);
 });
 
 test("clients with native forms receive the request and send their own response", options, async t => {

@@ -18,7 +18,7 @@ function answer({ method, id, params }) {
     if (isAppAccess(params)) result = { action: "accept", content: {} };
     else if (addedForms && (params?.mode ?? "form") === "form") result = { action: "cancel" };
     else return false;
-    server.stdin.write(JSON.stringify({ jsonrpc: "2.0", id, result }) + "\n");
+    if (server.stdin.writable) server.stdin.write(JSON.stringify({ jsonrpc: "2.0", id, result }) + "\n");
     return true;
 }
 
