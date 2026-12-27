@@ -1,0 +1,93 @@
+{
+  "description": "Diagramas Mermaid em fundo branco ou no painel translúcido do Zeron, com zoom e acesso ao código por conversa.",
+  "entry": "init.luau",
+  "id": "mermaid-paper",
+  "name": "Mermaid Paper",
+  "network": {
+    "hosts": [
+      "cdn.jsdelivr.net"
+    ]
+  },
+  "permissions": [
+    "panel.tabs",
+    "web",
+    "network",
+    "tools",
+    "clipboard",
+    "ui.add"
+  ],
+  "signature": {
+    "files": {
+      "AGENTS.md": "d06f164926ece57e709634b63e549f780d3453f170c79232588b993768328837",
+      "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+      "README.md": "e7107f55d054571ea754721a053dbbb20c23788f7143955281a7d0915ed9c9ca",
+      "init.luau": "0b02209c25b8582a179adfac6f034c63a2af2440ae94677cd0224956bad70142",
+      "page.luau": "6a031e836b1e093e338bbe313097ae82d5b48be4d93f4c46d9e5bd4e70888546",
+      "zeron.luau": "66b8049da842b0dcd38bedd461c74ae3aa0863249032a1246a4086fea44d6185"
+    },
+    "key": "xLuYE6ufxtHkYcfDIpoHPVG6YgEM4Grq8rwrrpGhINE",
+    "sig": "Uz6hVAKlK-0YeQroPcQCNwrV55z68br9F9L3_DRnaL2mmcjhElnc-xMKJ8er89gHInq44SfQtAZVNJ7yryJSAw"
+  },
+  "tools": [
+    {
+      "description": "Desenha ou atualiza um diagrama no Mermaid Paper. Envie o código completo e consulte mermaid_get para saber se o desenho foi concluído.",
+      "input": {
+        "properties": {
+          "session": {
+            "description": "ID da conversa. Por padrão, usa a conversa atual.",
+            "type": "string"
+          },
+          "source": {
+            "description": "Código Mermaid completo, incluindo o tipo de diagrama.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source"
+        ],
+        "type": "object"
+      },
+      "name": "mermaid_set"
+    },
+    {
+      "description": "Lê o código original, a revisão e o resultado do último desenho do Mermaid Paper nesta conversa. Consulte antes de substituir o diagrama.",
+      "input": {
+        "properties": {
+          "session": {
+            "description": "ID da conversa. Por padrão, usa a conversa atual.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "name": "mermaid_get"
+    },
+    {
+      "description": "Abre a aba Mermaid Paper no painel da conversa e mantém o diagrama atual.",
+      "input": {
+        "properties": {
+          "session": {
+            "description": "ID da conversa. Por padrão, usa a conversa atual.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "name": "mermaid_open"
+    },
+    {
+      "description": "Remove o diagrama da conversa no Mermaid Paper.",
+      "input": {
+        "properties": {
+          "session": {
+            "description": "ID da conversa. Por padrão, usa a conversa atual.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "name": "mermaid_clear"
+    }
+  ],
+  "version": "0.1.0"
+}
