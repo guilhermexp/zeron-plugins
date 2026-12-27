@@ -39,7 +39,7 @@ button svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke
 #drawing { position: absolute; left: 50%; top: 50%; pointer-events: none }
 #drawing > svg { display: block; max-width: none !important }
 #message { position: absolute; inset: 0; display: grid; place-content: center; padding: 24px; text-align: center; white-space: pre-line; line-height: 1.6; color: var(--muted) }
-pre { margin: 0; padding: 20px; overflow: auto; flex: 1; font: 13px/1.65 ui-monospace, Menlo, monospace; tab-size: 2; scrollbar-color: #9da9b8 transparent }
+pre { margin: 0; padding: 20px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; flex: 1; font: 13px/1.65 ui-monospace, Menlo, monospace; tab-size: 2; scrollbar-color: #9da9b8 transparent }
 [hidden] { display: none !important }
 @media (max-width: 410px) { #revision { display: none } }
 @media (max-width: 380px) { nav svg { display: none } header { padding-inline: 4px } button { padding-inline: 5px } }
