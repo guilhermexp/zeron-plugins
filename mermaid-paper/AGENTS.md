@@ -1,4 +1,4 @@
-# Mermaid Paper
+# Mermaid
 
 O `init.luau` guarda o código por conversa e recebe as mensagens da aba. O `page.luau` gera a visualização. Preserve o código original em **Código** e aplique as cores apenas ao desenho.
 

@@ -1,6 +1,8 @@
-# Mermaid Paper
+# Mermaid
 
-Peça ao agente para desenhar um diagrama no Mermaid Paper. Para abrir a aba por conta própria, clique no **+** do painel e escolha **Mermaid Paper**. Cada conversa guarda o último diagrama e a revisão.
+Peça ao agente para desenhar um diagrama no Mermaid. Para abrir a aba por conta própria, clique no **+** do painel e escolha **Mermaid**. Cada conversa guarda o último diagrama e a revisão.
+
+Se o painel mostrar duas opções **Mermaid**, desative **Mermaid Live** em **Settings > Plugins**.
 
 O fundo começa branco. Clique no círculo meio preenchido ao lado do zoom para usar o painel translúcido do Zeron. Clique novamente para voltar ao branco. O plugin lembra a escolha nas próximas conversas.
 
