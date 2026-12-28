@@ -10,7 +10,7 @@ Plugins que criamos para o [Zeron](https://github.com/zeronsh/zeron), um por pas
 | [Projects Worked](projects-worked/) | Lista os projetos em que a conversa trabalhou e abre um chat lateral em cada um. |
 | [Project Skills](project-skills/) | Lista as skills do repositório e quantas vezes cada uma foi usada. |
 | [Project Mentions](project-mentions/) | Acrescenta a aba Projects ao menu `@` do campo de mensagem. |
-| [Mermaid Paper](mermaid-paper/) | Exibe diagramas Mermaid em fundo branco ou translúcido, com zoom e acesso ao código original por conversa. |
+| [Mermaid](mermaid-paper/) | Exibe diagramas Mermaid em fundo branco ou translúcido, com zoom e acesso ao código original por conversa. |
 | [Panel Widgets](panel-widgets/) | Escolhe quais seções e plugins aparecem no painel lateral. |
 | [Quick Compact](quick-compact/) | Acrescenta um botão de `/compact` ao cartão da janela de contexto. |
 | [Codex Computer Use](codex-computer-use/) | Dá aos agentes o Computer Use do Codex. Exige macOS com o ChatGPT.app instalado. |

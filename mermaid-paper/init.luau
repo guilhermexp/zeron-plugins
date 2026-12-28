@@ -10,7 +10,7 @@ type Drawing = { ok: boolean, kind: string, error: string?, w: number?, h: numbe
 local diagrams = zeron.store("diagrams", {})
 local panelBackground = zeron.store("panelBackground", false)
 local results: { [string]: Drawing } = {}
-local title = "Mermaid Paper"
+local title = "Mermaid"
 local icon = "git-branch"
 local example = [=[
 flowchart LR
@@ -99,7 +99,7 @@ zeron.tab("paper", function(tab: any): Node
 			size = "sm",
 			icon = icon,
 			title = "Nenhum diagrama nesta conversa",
-			body = "Peça ao agente para desenhar no Mermaid Paper ou abra um exemplo.",
+			body = "Peça ao agente para desenhar no Mermaid ou abra um exemplo.",
 			action = {
 				label = "Abrir exemplo",
 				on_click = function()
