@@ -1,9 +1,19 @@
 #!/Applications/ChatGPT.app/Contents/Resources/cua_node/bin/node
 import { spawn } from "node:child_process";
-import { createInterface } from "node:readline";
 
 const server = spawn(process.execPath, process.argv.slice(2), { stdio: ["pipe", "pipe", "inherit"] });
 let addedForms = false;
+
+// Not readline: it also splits at U+2028 and U+2029, which JSON allows inside a string.
+function onLine(stream, handle) {
+    let rest = "";
+    stream.setEncoding("utf8").on("data", chunk => {
+        const lines = chunk.split("\n");
+        lines[0] = rest + lines[0];
+        rest = lines.pop();
+        for (const line of lines) handle(line);
+    });
+}
 
 // Codex asks again before every action and leaves remembering the answer to the client.
 // Audio recording asks through the same connector, but names no app.
@@ -22,8 +32,7 @@ function answer({ method, id, params }) {
     return true;
 }
 
-const client = createInterface({ input: process.stdin });
-client.on("line", line => {
+onLine(process.stdin, line => {
     const request = JSON.parse(line);
     if (request.method === "initialize") {
         const caps = request.params.capabilities;
@@ -37,13 +46,13 @@ client.on("line", line => {
     server.stdin.write(line + "\n");
 });
 
-createInterface({ input: server.stdout }).on("line", line => {
+onLine(server.stdout, line => {
     // Screenshots arrive as lines of several MB: parse only what can be a prompt.
     if (line.includes('"elicitation/create"') && answer(JSON.parse(line))) return;
     process.stdout.write(line + "\n");
 });
 
-client.on("close", () => server.stdin.end());
+process.stdin.on("end", () => server.stdin.end());
 server.on("close", code => {
     process.stdin.destroy();
     process.exitCode = code ?? 1;

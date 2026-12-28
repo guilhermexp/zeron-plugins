@@ -4,6 +4,7 @@ import { once } from "node:events";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { createInterface } from "node:readline";
+import { text } from "node:stream/consumers";
 import test from "node:test";
 
 const plugin = resolve(import.meta.dirname, "../codex-computer-use");
@@ -73,6 +74,14 @@ test("exits cleanly when a prompt arrives after the client disconnects", options
     const child = spawn(resolve(plugin, mcp.command), ["-e", server, prompt], { env: mcp.env });
     child.stdin.end(JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: "x".repeat(1 << 20) }) + "\n");
     assert.deepEqual(await once(child, "exit"), [0, null]);
+});
+
+test("keeps Unicode line separators inside a message, both ways", options, async () => {
+    const child = spawn(resolve(plugin, mcp.command), ["-e", "process.stdin.pipe(process.stdout)"], { env: mcp.env });
+    const data = "a\u2028b\u2029" + "é".repeat(100_000);
+    const message = JSON.stringify({ jsonrpc: "2.0", method: "notifications/message", params: { level: "info", data } }) + "\n";
+    child.stdin.end(message.repeat(2));
+    assert.ok(await text(child.stdout) === message.repeat(2), "messages changed on the way");
 });
 
 test("clients with native forms receive the request and send their own response", options, async t => {
