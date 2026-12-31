@@ -84,6 +84,24 @@ test("keeps Unicode line separators inside a message, both ways", options, async
     assert.ok(await text(child.stdout) === message.repeat(2), "messages changed on the way");
 });
 
+test("pastes the text Codex would drop and keeps line breaks as key presses", options, async () => {
+    const child = spawn(resolve(plugin, mcp.command), ["-e", "process.stdout.write(process.env.NODE_REPL_JS_BANNER)"], { env: mcp.env });
+    const banner = await text(child.stdout);
+    const own = readFileSync(resolve(mcp.env.NODE_REPL_NODE_MODULE_DIRS, "@oai/cua-repl/instructions/banner.js"), "utf8");
+    assert.ok(banner.startsWith(own), "cua-repl's banner defines cua, so it must run first");
+
+    const calls = [];
+    const app = { typeText: async (...args) => calls.push(["type", ...args]), paste: async (...args) => calls.push(["paste", ...args]) };
+    globalThis.cua = { getApp: async () => app };
+    await new (async () => {}).constructor(banner.slice(own.length))();
+    const bound = await globalThis.cua.getApp("com.apple.TextEdit");
+    await bound.typeText("São Paulo\n~/x\tabc");
+    assert.deepEqual(calls, [
+        ["paste", "São Paulo", { format: "text" }], ["type", "\n"],
+        ["paste", "~/x", { format: "text" }], ["type", "\t"], ["type", "abc"],
+    ]);
+});
+
 test("clients with native forms receive the request and send their own response", options, async t => {
     const capabilities = { roots, elicitation: { form: {} } };
     const { read, send } = connect(t, capabilities);

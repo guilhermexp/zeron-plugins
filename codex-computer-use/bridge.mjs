@@ -1,7 +1,11 @@
 #!/Applications/ChatGPT.app/Contents/Resources/cua_node/bin/node
 import { spawn } from "node:child_process";
+import { readFileSync } from "node:fs";
 
-const server = spawn(process.execPath, process.argv.slice(2), { stdio: ["pipe", "pipe", "inherit"] });
+// cua-repl runs the banner when a JavaScript session starts. Setting it replaces cua-repl's own, so that one goes first.
+const banners = [`${process.env.NODE_REPL_NODE_MODULE_DIRS}/@oai/cua-repl/instructions/banner.js`, new URL("banner.js", import.meta.url)];
+const env = { ...process.env, NODE_REPL_JS_BANNER: banners.map(file => readFileSync(file, "utf8")).join("\n") };
+const server = spawn(process.execPath, process.argv.slice(2), { env, stdio: ["pipe", "pipe", "inherit"] });
 let addedForms = false;
 
 // Not readline: it also splits at U+2028 and U+2029, which JSON allows inside a string.
