@@ -21,7 +21,7 @@ Plugins que criamos para o [Zeron](https://github.com/zeronsh/zeron), um por pas
 No Zeron, abra Settings → Plugins e instale pelo link da pasta do plugin:
 
 ```text
-https://github.com/guilhermexp/zeron-plugins/tree/main/provider-usage
+https://github.com/guivarelaxp/zeron-plugins/tree/main/provider-usage
 ```
 
 O Zeron confere a assinatura e pede sua aprovação antes de ligar o plugin. Vários deles exigem `python3`.
