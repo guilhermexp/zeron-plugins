@@ -21,14 +21,15 @@
   ],
   "signature": {
     "files": {
-      "README.md": "cd5edc6ea169bee58ecc27d89b26a09d63cbe7a84b3ed3fde2aa9d745f69ca31",
-      "bridge.mjs": "e87ff5b75521ac7ce1683b5dc27b3b4fad238689a17582d0669e10df8d82ac55",
+      "README.md": "c19c3d8580cf6fb356551c8474ffd2b2172fcf75ab4475b71b98a97bf3464a56",
+      "banner.js": "ab7774b586a006b7c10b762c1db4e9017f393077da0a19a8b5e529dd934df542",
+      "bridge.mjs": "d560d268cdedc9aac4ada5ba298abde26ea59e82fe0c828f0b537f0e17c6fae1",
       "init.luau": "14563961143efb612841f96b229eb1cc484204462afce1b1cffe55f02275109c",
       "locales/en.json": "0af2169fe8ab4a74a4af103c98eede27afdd84d24c994b8cf58750989ea80dbb",
       "zeron.luau": "0ef4194bdf34ac0f30315e783972fdc82c05d4269f22d885e15cb59430cb2cd7"
     },
     "key": "xLuYE6ufxtHkYcfDIpoHPVG6YgEM4Grq8rwrrpGhINE",
-    "sig": "K1gK_jSg26bC6_yPBwiztU_znaPSmHYZguDqy05mv9ejyx2ZM7ZcYdGH5Zydc9XfzWOdbHln4CcBOCdzxsTDDQ"
+    "sig": "PxubP5NsBmySXD6jbHnlqw4ongPfaMO6QcmzVwtFmr6C6cf-CaTJzwpohsxTg516U4nToKRH1XQ1ILIBmwsIDg"
   },
-  "version": "0.3.1"
+  "version": "0.3.2"
 }
